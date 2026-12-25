@@ -1,11 +1,11 @@
 import { BrowserRouter } from 'react-router-dom'
-import MainLayout from './app/(main)/layout'
+import AppRoutes from './routes/AppRoutes'
 import './App.css'
 
 function App() {
   return (
     <BrowserRouter>
-      <MainLayout />
+      <AppRoutes />
     </BrowserRouter>
   )
 }
