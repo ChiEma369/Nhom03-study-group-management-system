@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useAuth } from '../../../../contexts/AuthContext'
 import { Link } from 'react-router-dom'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
@@ -13,6 +14,7 @@ import {
 
 export default function LoginPage() {
     const navigate = useNavigate()
+    const { refreshProfile } = useAuth()
     const [searchParams] = useSearchParams()
 
     const [account, setAccount] = useState(searchParams.get('email') || '')
@@ -66,9 +68,11 @@ export default function LoginPage() {
                 throw new Error('Không nhận được access token từ máy chủ.')
             }
 
-            // Lưu thông tin phiên đăng nhập
+            // Lưu access token
             localStorage.setItem('access_token', session.access_token)
-            localStorage.setItem('user', JSON.stringify(user))
+
+            // Lấy hồ sơ thật từ bảng profiles
+            await refreshProfile()
 
             // Chuyển đến trang chính
             navigate('/', { replace: true })
