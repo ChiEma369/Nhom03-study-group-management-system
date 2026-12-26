@@ -3,15 +3,20 @@ const cors = require('cors');
 
 const authRoutes = require('./modules/auth/auth.routes')
 const profilesRoutes = require('./modules/profiles/profiles.routes');
-
+const groupsRoutes = require('./modules/groups/groups.routes');
+console.log('GROUPS ROUTER:', typeof groupsRoutes);
+console.log('GROUPS ROUTER LOADED');
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
 //API Auth
-app.use('/api/auth',authRoutes)
+app.use('/api/auth', authRoutes)
 // API Profiles
 app.use('/api/profiles', profilesRoutes);
+
+// API Groups
+app.use('/api/groups', groupsRoutes);
 
 module.exports = app;
