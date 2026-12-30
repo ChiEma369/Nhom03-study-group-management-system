@@ -3,6 +3,7 @@ import MainLayout from '../app/(main)/layout'
 import AuthLayout from '../app/(auth)/layout'
 import LoginPage from '../app/(auth)/login/page'
 import RegisterPage from '../app/(auth)/register/page'
+import ProfilePage from '../app/(main)/profile/page'
 
 // Trang tạm trong lúc chưa xây dựng giao diện
 function PlaceholderPage({ title }) {
@@ -26,12 +27,12 @@ function AppRoutes() {
             <Route element={<AuthLayout />}>
                 <Route
                     path="/login"
-                    element={<LoginPage/>}
+                    element={<LoginPage />}
                 />
 
                 <Route
                     path="/register"
-                    element={<RegisterPage/>}
+                    element={<RegisterPage />}
                 />
             </Route>
 
@@ -79,7 +80,7 @@ function AppRoutes() {
 
                 <Route
                     path="/profile"
-                    element={<PlaceholderPage title="Hồ sơ cá nhân" />}
+                    element={<ProfilePage />}
                 />
 
                 <Route
