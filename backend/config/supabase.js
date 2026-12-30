@@ -4,7 +4,7 @@ const { createClient } = require('@supabase/supabase-js');
 
 // Lấy thông tin kết nối từ file .env
 const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_PUBLISHABLE_KEY;
+const supabaseKey = process.env.SUPABASE_SECRET_KEY;
 
 // Kiểm tra cấu hình
 if (!supabaseUrl || !supabaseKey) {

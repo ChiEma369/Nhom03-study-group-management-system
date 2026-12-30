@@ -14,6 +14,24 @@ const getProfileById = async (userId) => {
 
     return data;
 };
+// Cập nhật hồ sơ người dùng
+const updateProfile = async (userId, profileData) => {
+    const { data, error } = await supabase
+        .from('profiles')
+        .update({
+            ...profileData,
+            updated_at: new Date().toISOString()
+        })
+        .eq('id', userId)
+        .select()
+        .maybeSingle();
+
+    if (error) {
+        throw error;
+    }
+
+    return data;
+};
 // Lấy email theo số điện thoại
 const getEmailByPhone = async (phone) => {
     const { data, error } = await supabase
@@ -58,6 +76,7 @@ const checkProfileExists = async (studentCode, phone) => {
 
 module.exports = {
     getProfileById,
+    updateProfile,
     getEmailByPhone,
     createProfile,
     checkProfileExists,

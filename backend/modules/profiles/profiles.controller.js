@@ -22,7 +22,33 @@ const getMyProfile = async (req, res) => {
         });
     }
 };
+// Cập nhật hồ sơ cá nhân
+const updateMyProfile = async (req, res) => {
+    try {
+        const userId = req.user.id;
+        const profileData = req.body;
 
+        const updatedProfile = await profilesService.updateMyProfile(
+            userId,
+            profileData
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: 'Cập nhật hồ sơ cá nhân thành công',
+            data: updatedProfile
+        });
+
+    } catch (error) {
+        console.error('Update profile error:', error.message);
+
+        return res.status(400).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
 module.exports = {
-    getMyProfile
+    getMyProfile,
+    updateMyProfile,
 };
