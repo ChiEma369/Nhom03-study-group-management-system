@@ -1,4 +1,27 @@
-/* Global styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #3C604E;
+  --color-primary-hover: #2C4D3D;
+  --color-primary-mint: #BDEECE;
+  --color-primary-soft: #E7F4EA;
+
+  --color-surface: #FAF9F4;
+  --color-on-surface: #1B1C19;
+  --color-on-surface-variant: #58645C;
+
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F3F2EC;
+  --color-surface-container: #E9E8E3;
+
+  --color-outline: #717973;
+  --color-outline-variant: #E2E1DC;
+
+  --font-heading: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
 
 * {
   box-sizing: border-box;
@@ -12,7 +35,9 @@ body {
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
+  color: var(--color-on-surface);
+  background: var(--color-surface);
 }
 
 #root {
