@@ -1,0 +1,43 @@
+﻿
+================ backend/app.js ================
+const express = require('express');
+const cors = require('cors');
+
+const authRoutes = require('./modules/auth/auth.routes')
+const profilesRoutes = require('./modules/profiles/profiles.routes');
+const groupsRoutes = require('./modules/groups/groups.routes');
+console.log('GROUPS ROUTER:', typeof groupsRoutes);
+console.log('GROUPS ROUTER LOADED');
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+//API Auth
+app.use('/api/auth', authRoutes)
+// API Profiles
+app.use('/api/profiles', profilesRoutes);
+
+// API Groups
+app.use('/api/groups', groupsRoutes);
+
+module.exports = app;
+
+================ backend/server.js ================
+require('dotenv').config();
+
+const app = require('./app');
+
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+    console.log(`Server is running at http://localhost:${PORT}`);
+});
+
+================ backend/modules/subjects/subjects.routes.js ================
+
+================ backend/modules/subjects/subjects.controller.js ================
+
+================ backend/modules/subjects/subjects.service.js ================
+
+================ backend/modules/subjects/subjects.model.js ================

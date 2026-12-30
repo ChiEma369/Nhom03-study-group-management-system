@@ -1,6 +1,6 @@
 const express = require('express');
 const cors = require('cors');
-
+const subjectsRoutes = require('./modules/subjects/subjects.routes');
 const authRoutes = require('./modules/auth/auth.routes')
 const profilesRoutes = require('./modules/profiles/profiles.routes');
 const groupsRoutes = require('./modules/groups/groups.routes');
@@ -15,7 +15,8 @@ app.use(express.json());
 app.use('/api/auth', authRoutes)
 // API Profiles
 app.use('/api/profiles', profilesRoutes);
-
+// API Subjects
+app.use('/api/subjects', subjectsRoutes);
 // API Groups
 app.use('/api/groups', groupsRoutes);
 
