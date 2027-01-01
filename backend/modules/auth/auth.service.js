@@ -2,9 +2,22 @@ const supabase = require('../../config/supabase');
 const profilesService = require('../profiles/profiles.service');
 const profilesModel = require('../profiles/profiles.model');
 
+const { createClient } = require('@supabase/supabase-js');
+
+const authClient = createClient(
+    process.env.SUPABASE_URL,
+    process.env.SUPABASE_SECRET_KEY,
+    {
+        auth: {
+            persistSession: false,
+            autoRefreshToken: false,
+            detectSessionInUrl: false
+        }
+    }
+);
+
 // Đăng ký tài khoản
 const register = async (fullName, studentCode, email, phone, password) => {
-
     // Kiểm tra mã sinh viên và số điện thoại đã tồn tại
     const existingProfiles = await profilesModel.checkProfileExists(
         studentCode,
@@ -22,7 +35,7 @@ const register = async (fullName, studentCode, email, phone, password) => {
     }
 
     // Tạo tài khoản trên Supabase Auth
-    const { data, error } = await supabase.auth.signUp({
+    const { data, error } = await authClient.auth.signUp({
         email,
         password
     });
@@ -67,7 +80,7 @@ const login = async (account, password) => {
         email = profile.email;
     }
     // Xác thực tài khoản trên Supabase Auth
-    const { data, error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await authClient.auth.signInWithPassword({
         email,
         password
     });
